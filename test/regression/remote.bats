@@ -76,7 +76,7 @@ teardown_file() {
 @test "dump process (new job, remote)" {
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" --jid "$jid"
+    cedana run process "$TEST_BIN" --jid "$jid"
 
     run cedana dump job "$jid"
     assert_success
@@ -99,7 +99,7 @@ teardown_file() {
 @test "dump process (manage existing job, remote)" {
     jid=$(unix_nano)
 
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     cedana manage process $pid --jid "$jid"
@@ -129,7 +129,7 @@ teardown_file() {
 @test "restore process (new job, remote)" {
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" --jid "$jid"
+    cedana run process "$TEST_BIN" --jid "$jid"
 
     run cedana dump job "$jid"
     assert_success
@@ -159,7 +159,7 @@ teardown_file() {
     jid=$(unix_nano)
     log="/tmp/restore-$jid.log"
 
-    "$WORKLOADS"/date-loop.sh &> "$log" < /dev/null &
+    "$TEST_BIN" &> "$log" < /dev/null &
     pid=$!
 
     cedana manage process $pid --jid "$jid"

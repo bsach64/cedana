@@ -32,7 +32,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     run cedana dump process $pid
@@ -45,7 +45,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (custom name)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -58,7 +58,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (custom dir)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -73,7 +73,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (tar compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -86,7 +86,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (gzip compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -99,7 +99,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (lz4 compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -112,7 +112,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (zlib compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -125,7 +125,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (invalid compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -142,7 +142,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (no compression, leave running)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
     name2=$(unix_nano)
@@ -163,7 +163,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (gzip compression, leave running)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
     name2=$(unix_nano)
@@ -186,7 +186,7 @@ teardown_file() {
 @test "dump process (new job)" {
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" --jid "$jid"
+    cedana run process "$TEST_BIN" --jid "$jid"
 
     run cedana dump job "$jid"
     assert_success
@@ -200,7 +200,7 @@ teardown_file() {
 @test "dump process (manage existing job)" {
     jid=$(unix_nano)
 
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     cedana manage process $pid --jid "$jid"
@@ -239,7 +239,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     run cedana dump process $pid
@@ -258,7 +258,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process (tar compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -277,7 +277,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process (gzip compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -296,7 +296,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process (lz4 compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -315,7 +315,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process (zlib compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -334,7 +334,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process (compression invalid)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -352,7 +352,7 @@ teardown_file() {
 @test "restore process (new job)" {
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" --jid "$jid"
+    cedana run process "$TEST_BIN" --jid "$jid"
 
     run cedana dump job "$jid"
     assert_success
@@ -373,7 +373,7 @@ teardown_file() {
     jid=$(unix_nano)
     log="/tmp/restore-$jid.log"
 
-    "$WORKLOADS"/date-loop.sh &> "$log" < /dev/null &
+    "$TEST_BIN" &> "$log" < /dev/null &
     pid=$!
 
     cedana manage process $pid --jid "$jid"
@@ -393,7 +393,7 @@ teardown_file() {
 }
 
 @test "restore process (PID file)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
     pid_file="/tmp/$name.pid"
@@ -409,7 +409,7 @@ teardown_file() {
 
 # bats test_tags=restore,serverless
 @test "restore process (without daemon)" {
-    "$WORKLOADS"/date-loop.sh 3 &
+    "$TEST_BIN" 3 &
     pid=$!
     name=$(unix_nano)
 
@@ -421,7 +421,7 @@ teardown_file() {
 # bats test_tags=restore,serverless
 @test "restore process (without daemon, exit code)" {
     code=42
-    "$WORKLOADS"/date-loop.sh 3 "$code" &
+    "$TEST_BIN" 3 "$code" &
     pid=$!
     name=$(unix_nano)
 
@@ -433,7 +433,7 @@ teardown_file() {
 
 # bats test_tags=restore,serverless
 @test "restore process (without daemon, PID file)" {
-    "$WORKLOADS"/date-loop.sh 3 &
+    "$TEST_BIN" 3 &
     pid=$!
     name=$(unix_nano)
     pid_file="/tmp/$name.pid"
@@ -450,7 +450,7 @@ teardown_file() {
     code=42
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" 3 "$code" --jid "$jid"
+    cedana run process "$TEST_BIN" 3 "$code" --jid "$jid"
 
     run cedana dump job "$jid"
     assert_success
@@ -466,7 +466,7 @@ teardown_file() {
     code=42
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" 3 "$code" --jid "$jid"
+    cedana run process "$TEST_BIN" 3 "$code" --jid "$jid"
 
     cedana dump job "$jid"
 
@@ -479,7 +479,7 @@ teardown_file() {
     code=42
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" 3 "$code" --jid "$jid" --attachable
+    cedana run process "$TEST_BIN" 3 "$code" --jid "$jid" --attachable
 
     cedana dump job "$jid"
 
@@ -493,7 +493,7 @@ teardown_file() {
     jid=$(unix_nano)
     log_file="/var/log/cedana-output-$jid.log"
 
-    cedana run process "$WORKLOADS/date-loop.sh" 3 "$code" --jid "$jid" --attachable
+    cedana run process "$TEST_BIN" 3 "$code" --jid "$jid" --attachable
 
     cedana dump job "$jid"
 
@@ -508,7 +508,7 @@ teardown_file() {
     code=42
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" 3 "$code" --jid "$jid" --attachable
+    cedana run process "$TEST_BIN" 3 "$code" --jid "$jid" --attachable
 
     run cedana dump job "$jid"
     assert_success

@@ -68,7 +68,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "[$GPU_INFO] dump GPU container (non-GPU binary)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle_cuda "date-loop.sh")"
+    bundle="$(create_workload_bundle_cuda "$(basename "$TEST_BIN")")"
 
     cedana run runc --bundle "$bundle" --jid "$jid" --gpu-enabled
     watch_logs "$jid"
@@ -117,7 +117,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "[$GPU_INFO] restore GPU container (non-GPU binary)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle_cuda "date-loop.sh")"
+    bundle="$(create_workload_bundle_cuda "$(basename "$TEST_BIN")")"
 
     cedana run runc --bundle "$bundle" --jid "$jid" --gpu-enabled
     watch_logs "$jid"

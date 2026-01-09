@@ -3,6 +3,7 @@
 # This is a helper file assumes its users are in the same directory as the Makefile
 
 export WORKLOADS="test/workloads"
+export TEST_BIN="$WORKLOADS/date-loop.sh"
 
 export KIBIBYTE=1024
 export MEBIBYTE=$(( KIBIBYTE * 1024 ))

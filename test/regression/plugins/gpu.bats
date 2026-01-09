@@ -77,7 +77,7 @@ teardown_file() {
 @test "[$GPU_INFO] dump GPU process (non-GPU binary)" {
     jid=$(unix_nano)
 
-    cedana run process -g --jid "$jid" -- "$WORKLOADS"/date-loop.sh
+    cedana run process -g --jid "$jid" -- "$TEST_BIN"
     watch_logs "$jid"
 
     sleep 1
@@ -126,7 +126,7 @@ teardown_file() {
 @test "[$GPU_INFO] restore GPU process (non-GPU binary)" {
     jid=$(unix_nano)
 
-    cedana run process -g --jid "$jid" -- "$WORKLOADS"/date-loop.sh
+    cedana run process -g --jid "$jid" -- "$TEST_BIN"
     watch_logs "$jid"
 
     sleep 1

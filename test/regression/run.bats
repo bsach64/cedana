@@ -120,7 +120,7 @@ teardown_file() {
     jid=$(unix_nano)
     code=42
 
-    cedana run process "$WORKLOADS"/date-loop.sh 3 "$code" --jid "$jid" --attachable
+    cedana run process "$TEST_BIN" 3 "$code" --jid "$jid" --attachable
 
     pid=$(pid_for_jid "$jid")
 
@@ -133,7 +133,7 @@ teardown_file() {
     jid=$(unix_nano)
     code=42
 
-    cedana run process "$WORKLOADS"/date-loop.sh 3 "$code" --jid "$jid" --attachable
+    cedana run process "$TEST_BIN" 3 "$code" --jid "$jid" --attachable
 
     run cedana job attach "$jid"
     assert_equal $status $code

@@ -64,7 +64,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (profiling)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     run cedana dump process $pid
@@ -76,7 +76,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "dump process (profiling output off)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     run cedana dump process $pid --profiling=false
@@ -88,7 +88,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process (profiling)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     run cedana dump process $pid
@@ -106,7 +106,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "restore process (profiling output off)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     run cedana dump process $pid --profiling=false
@@ -124,7 +124,7 @@ teardown_file() {
 
 # bats test_tags=restore,serverless
 @test "restore process (profiling, without daemon)" {
-    "$WORKLOADS"/date-loop.sh 3 &
+    "$TEST_BIN" 3 &
     pid=$!
 
     run cedana dump process $pid
@@ -142,7 +142,7 @@ teardown_file() {
 
 # bats test_tags=restore,serverless
 @test "restore process (profiling output off, without daemon)" {
-    "$WORKLOADS"/date-loop.sh 3 &
+    "$TEST_BIN" 3 &
     pid=$!
 
     run cedana dump process $pid --profiling=false

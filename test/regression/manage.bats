@@ -29,7 +29,7 @@ teardown_file() {
 @test "manage process" {
     jid=$(unix_nano)
 
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
 
     cedana manage process $pid --jid "$jid"

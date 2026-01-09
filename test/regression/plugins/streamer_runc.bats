@@ -35,7 +35,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "stream dump container" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$(unix_nano).pid"
 
     runc run --bundle "$bundle" "$id" --pid-file "$pid_file" &
@@ -56,7 +56,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "stream dump container (detached)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     runc run --bundle "$bundle" "$jid" --detach
 
@@ -74,7 +74,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "stream dump container (new job)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     cedana run runc --bundle "$bundle" --jid "$jid"
 
@@ -91,7 +91,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "stream dump container (new job, attached)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$(unix_nano).pid"
 
     cedana run runc --bundle "$bundle" --jid "$jid" --pid-file "$pid_file" --attach &
@@ -116,7 +116,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "stream restore container" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$(unix_nano).pid"
 
     runc run --bundle "$bundle" "$id" --pid-file "$pid_file" &
@@ -139,7 +139,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "stream restore container (new job)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     cedana run runc --bundle "$bundle" --jid "$jid"
 
@@ -158,7 +158,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "stream restore container (new job, attached)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$(unix_nano).pid"
 
     cedana run runc --bundle "$bundle" --jid "$jid" --pid-file "$pid_file" --attach &
@@ -182,7 +182,7 @@ teardown_file() {
 @test "stream restore container (manage existing job)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$(unix_nano).pid"
 
     runc run --bundle "$bundle" "$id" --pid-file "$pid_file" &

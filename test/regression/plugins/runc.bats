@@ -74,7 +74,7 @@ teardown_file() {
 # bats test_tags=serverless
 @test "run container (without daemon, detached)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     cedana run runc --no-server --bundle "$bundle" --detach --jid "$jid"
 
@@ -146,7 +146,7 @@ teardown_file() {
 # bats test_tags=manage
 @test "manage container (existing)" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     runc run --detach --bundle "$bundle" "$id"
 
@@ -164,7 +164,7 @@ teardown_file() {
 # bats test_tags=manage
 @test "manage container (upcoming)" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     run cedana manage runc "$id" --bundle "$bundle" --jid "$id" --upcoming &
 
@@ -188,7 +188,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "dump container" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     runc run --bundle "$bundle" "$id" &
 
@@ -206,7 +206,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "dump container (detached)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     runc run --bundle "$bundle" "$jid" --detach
 
@@ -222,7 +222,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "dump container (new job)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     cedana run runc --bundle "$bundle" --jid "$jid"
 
@@ -237,7 +237,7 @@ teardown_file() {
 # bats test_tags=dump
 @test "dump container (new job, attached)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$(unix_nano).pid"
 
     cedana run runc --bundle "$bundle" --jid "$jid" --pid-file "$pid_file" --attach &
@@ -257,7 +257,7 @@ teardown_file() {
 @test "dump container (manage existing)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     runc run --bundle "$bundle" "$id" &
 
@@ -278,7 +278,7 @@ teardown_file() {
 @test "dump container (manage upcoming)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     run cedana manage runc "$id" --jid "$jid" --bundle "$bundle" --upcoming &
 
@@ -301,7 +301,7 @@ teardown_file() {
 @test "dump container (external NET namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "network" "/proc/1/ns/net"
 
@@ -324,7 +324,7 @@ teardown_file() {
 @test "dump container (external PID namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "pid" "/proc/1/ns/pid"
 
@@ -347,7 +347,7 @@ teardown_file() {
 @test "dump container (external IPC namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "ipc" "/proc/1/ns/ipc"
 
@@ -370,7 +370,7 @@ teardown_file() {
 @test "dump container (external UTS namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "uts" "/proc/1/ns/uts"
 
@@ -393,7 +393,7 @@ teardown_file() {
 @test "dump container (external CGROUP namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "cgroup" "/proc/1/ns/cgroup"
 
@@ -416,7 +416,7 @@ teardown_file() {
 @test "dump container (external ALL namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "network" "/proc/1/ns/net"
     share_namespace "$bundle" "pid" "/proc/1/ns/pid"
@@ -443,7 +443,7 @@ teardown_file() {
 @test "dump container (external binds mount)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir"
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir2"
@@ -467,7 +467,7 @@ teardown_file() {
 @test "dump container (external binds mount and namespaces)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir"
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir2"
@@ -499,7 +499,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "restore container" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     runc run --bundle "$bundle" "$id" &
 
@@ -519,7 +519,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "restore container (PID file)" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$id.pidfile"
 
     runc run --bundle "$bundle" "$id" &
@@ -542,7 +542,7 @@ teardown_file() {
 # bats test_tags=restore,serverless
 @test "restore container (without daemon)" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh" 3)"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")" 3)"
 
     runc run --bundle "$bundle" "$id" &
 
@@ -563,7 +563,7 @@ teardown_file() {
 @test "restore container (without daemon, exit code)" {
     id=$(unix_nano)
     code=42
-    bundle="$(create_workload_bundle "date-loop.sh" 3 "$code")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")" 3 "$code")"
 
     runc run --bundle "$bundle" "$id" &
 
@@ -584,7 +584,7 @@ teardown_file() {
 # bats test_tags=restore,serverless
 @test "restore container (without daemon, PID file)" {
     id=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh" 3)"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")" 3)"
     pid_file="/tmp/$id.pidfile"
 
     runc run --bundle "$bundle" "$id" &
@@ -608,7 +608,7 @@ teardown_file() {
 @test "restore container (detached to attached)" {
     id=$(unix_nano)
     code=42
-    bundle="$(create_workload_bundle "date-loop.sh" 3 "$code")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")" 3 "$code")"
 
     runc run --bundle "$bundle" "$id" --detach > /dev/null 2>&1 < /dev/null
 
@@ -630,7 +630,7 @@ teardown_file() {
 @test "restore container (detached to without daemon)" {
     id=$(unix_nano)
     code=42
-    bundle="$(create_workload_bundle "date-loop.sh" 3 "$code")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")" 3 "$code")"
 
     runc run --bundle "$bundle" "$id" --detach > /dev/null 2>&1 < /dev/null
 
@@ -652,7 +652,7 @@ teardown_file() {
 @test "restore container (detached to without daemon detached)" {
     id=$(unix_nano)
     code=42
-    bundle="$(create_workload_bundle "date-loop.sh" 3 "$code")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")" 3 "$code")"
 
     runc run --bundle "$bundle" "$id" --detach > /dev/null 2>&1 < /dev/null
 
@@ -675,7 +675,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "restore container (new job)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     cedana run runc --bundle "$bundle" --jid "$jid"
 
@@ -692,7 +692,7 @@ teardown_file() {
 # bats test_tags=restore
 @test "restore container (new job, attached)" {
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
     pid_file="/tmp/$(unix_nano).pid"
 
     cedana run runc --bundle "$bundle" --jid "$jid" --pid-file "$pid_file" --attach &
@@ -714,7 +714,7 @@ teardown_file() {
 @test "restore container (manage existing job)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     runc run --bundle "$bundle" "$id" &
 
@@ -737,7 +737,7 @@ teardown_file() {
 @test "restore container (external NET namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "network" "/proc/1/ns/net"
 
@@ -762,7 +762,7 @@ teardown_file() {
 @test "restore container (external PID namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "pid" "/proc/1/ns/pid"
 
@@ -787,7 +787,7 @@ teardown_file() {
 @test "restore container (external IPC namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "ipc" "/proc/1/ns/ipc"
 
@@ -812,7 +812,7 @@ teardown_file() {
 @test "restore container (external UTS namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "uts" "/proc/1/ns/uts"
 
@@ -837,7 +837,7 @@ teardown_file() {
 @test "restore container (external CGROUP namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "cgroup" "/proc/1/ns/cgroup"
 
@@ -864,7 +864,7 @@ teardown_file() {
 @test "restore container (external ALL namespace)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     share_namespace "$bundle" "network" "/proc/1/ns/net"
     share_namespace "$bundle" "pid" "/proc/1/ns/pid"
@@ -892,7 +892,7 @@ teardown_file() {
 @test "restore container (external bind mounts)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir"
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir2"
@@ -918,7 +918,7 @@ teardown_file() {
 @test "restore container (external bind mounts and namespaces)" {
     id=$(unix_nano)
     jid=$(unix_nano)
-    bundle="$(create_workload_bundle "date-loop.sh")"
+    bundle="$(create_workload_bundle "$(basename "$TEST_BIN")")"
 
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir"
     add_bind_mount "$bundle" "$(mktemp -d)" "/random/path/to/dir2"

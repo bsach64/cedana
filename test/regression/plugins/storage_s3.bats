@@ -37,7 +37,7 @@ teardown_file() {
 @test "remote (S3) dump process (new job)" {
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" --jid "$jid"
+    cedana run process "$TEST_BIN" --jid "$jid"
 
     sleep 1
 
@@ -48,7 +48,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "remote (S3) dump process (tar compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -61,7 +61,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "remote (S3) dump process (gzip compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -74,7 +74,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "remote (S3) dump process (lz4 compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -87,7 +87,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "remote (S3) dump process (zlib compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -100,7 +100,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "remote (S3) dump process (no compression, leave running)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
     name2=$(unix_nano)
@@ -118,7 +118,7 @@ teardown_file() {
 
 # bats test_tags=dump
 @test "remote (S3) dump process (gzip compression, leave running)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
     name2=$(unix_nano)
@@ -142,7 +142,7 @@ teardown_file() {
 @test "remote (S3) restore process (new job)" {
     jid=$(unix_nano)
 
-    cedana run process "$WORKLOADS/date-loop.sh" --jid "$jid"
+    cedana run process "$TEST_BIN" --jid "$jid"
 
     sleep 1
 
@@ -158,7 +158,7 @@ teardown_file() {
     jid=$(unix_nano)
     code=42
 
-    cedana run process "$WORKLOADS/date-loop.sh" 7 $code --jid "$jid"
+    cedana run process "$TEST_BIN" 7 $code --jid "$jid"
 
     sleep 1
 
@@ -170,7 +170,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "remote (S3) restore process (tar compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -189,7 +189,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "remote (S3) restore process (gzip compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -208,7 +208,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "remote (S3) restore process (lz4 compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
@@ -227,7 +227,7 @@ teardown_file() {
 
 # bats test_tags=restore
 @test "remote (S3) restore process (zlib compression)" {
-    "$WORKLOADS"/date-loop.sh &
+    "$TEST_BIN" &
     pid=$!
     name=$(unix_nano)
 
